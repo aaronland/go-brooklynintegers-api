@@ -3,7 +3,7 @@ package api
 import (
 	"fmt"
 
-	"github.com/tidwall/gjson"		
+	"github.com/tidwall/gjson"
 )
 
 type Response struct {
@@ -64,4 +64,3 @@ func (rsp *Response) Error() error {
 
 	return &err
 }
-

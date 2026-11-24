@@ -9,8 +9,8 @@ import (
 	"net/url"
 	"strconv"
 
-	"github.com/sfomuseum/id"
 	"github.com/cenkalti/backoff/v4"
+	"github.com/sfomuseum/id"
 	"go.uber.org/ratelimit"
 )
 
@@ -34,13 +34,13 @@ func NewClient(ctx context.Context, uri string) (*Client, error) {
 	host := "api.brooklynintegers.com"
 	endpoint := "/rest"
 	limit := 10
-	
+
 	u, err := url.Parse(uri)
-	
+
 	if err != nil {
 		return nil, err
 	}
-	
+
 	if u.Scheme != "brooklynintegers" {
 
 		scheme = u.Scheme
@@ -60,7 +60,7 @@ func NewClient(ctx context.Context, uri string) (*Client, error) {
 			limit = v
 		}
 	}
-	
+
 	http_client := &http.Client{}
 	rl := ratelimit.New(limit)
 
@@ -125,14 +125,14 @@ func (client *Client) executeMethod(ctx context.Context, method string, params *
 	client.rate_limiter.Take()
 
 	params.Set("method", method)
-	
+
 	u := url.URL{}
 	u.Scheme = client.scheme
 	u.Host = client.host
 	u.Path = client.endpoint
 
 	u.RawQuery = params.Encode()
-	
+
 	req, err := http.NewRequestWithContext(ctx, "POST", u.String(), nil)
 
 	if err != nil {
