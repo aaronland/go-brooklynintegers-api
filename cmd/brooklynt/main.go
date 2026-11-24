@@ -13,8 +13,7 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/aaronland/go-artisanal-integers/client"
-	_ "github.com/aaronland/go-brooklynintegers-api"	
+	"github.com/aaronland/go-brooklynintegers-api/v2"	
 )
 
 func main() {
@@ -27,7 +26,7 @@ func main() {
 
 	ctx := context.Background()
 
-	client, err := client.NewClient(ctx, "brooklynintegers://")
+	client, err := api.NewClient(ctx, "brooklynintegers://")
 
 	if err != nil {
 		log.Fatal(err)
