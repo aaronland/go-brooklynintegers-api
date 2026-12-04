@@ -13,8 +13,7 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/aaronland/go-artisanal-integers/client"
-	_ "github.com/aaronland/go-brooklynintegers-api"
+	"github.com/aaronland/go-brooklynintegers-api/v2"
 )
 
 func main() {
@@ -27,7 +26,7 @@ func main() {
 
 	ctx := context.Background()
 
-	client, err := client.NewClient(ctx, "brooklynintegers://")
+	client, err := api.NewClient(ctx, "brooklynintegers://")
 
 	if err != nil {
 		log.Fatal(err)
@@ -57,13 +56,11 @@ func main() {
 	for atomic.LoadInt32(&i) < int32(*count) {
 
 		<-throttle
-		wg.Add(1)
 
-		go func(throttle chan bool) {
+		wg.Go(func() {
 
 			defer func() {
 				throttle <- true
-				wg.Done()
 			}()
 
 			if atomic.LoadInt32(&i) >= int32(*count) {
@@ -88,7 +85,7 @@ func main() {
 
 			atomic.AddInt32(&i, 1)
 
-		}(throttle)
+		})
 
 	}
 
