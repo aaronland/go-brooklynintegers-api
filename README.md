@@ -21,7 +21,7 @@ import (
 
 func main() {
 
-	client := api.NewAPIClient()
+	client := api.NewClient()
 	i, _ := client.CreateInteger()
 
 	fmt.Println(i)
@@ -39,7 +39,7 @@ import (
 
 func main() {
 
-	client := api.NewAPIClient()
+	client := api.NewClient()
 
 	params := url.Values{}
 	method := "brooklyn.integers.create"
@@ -68,4 +68,3 @@ Usage of ./bin/int:
 
 * http://brooklynintegers.com/
 * http://brooklynintegers.com/api
-* https://github.com/aaronland/go-artisanal-integers
